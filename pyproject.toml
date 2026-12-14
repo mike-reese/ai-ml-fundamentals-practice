@@ -17,6 +17,13 @@ dependencies = [
     "scikit-learn>=1.9.1",
     "scipy>=1.18.1",
     "tantivy>=0.26.2",
+]
+
+[project.optional-dependencies]
+cpu = [
+    "torch==2.14.0",
+]
+cu126 = [
     "torch==2.14.0",
 ]
 
@@ -29,10 +36,26 @@ dev = [
     "pytest>=9.1.1",
 ]
 
+[tool.uv]
+conflicts = [
+    [
+        { extra = "cpu" },
+        { extra = "cu126" },
+    ],
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
 [[tool.uv.index]]
 name = "pytorch-cu126"
 url = "https://download.pytorch.org/whl/cu126"
 explicit = true
 
 [tool.uv.sources]
-torch = { index = "pytorch-cu126" }
+torch = [
+    { index = "pytorch-cpu", extra = "cpu" },
+    { index = "pytorch-cu126", extra = "cu126" },
+]

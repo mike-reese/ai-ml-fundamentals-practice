@@ -100,7 +100,7 @@
     "max_epochs": 30,
     "patience": 3,
     "device": "cuda",
-    "results_dir": "/home/mike/Work/Code/Personal/ai-ml-fundamentals-practice/experiments/X1_fever_model_comparison/results",
+    "results_dir": "experiments/X1_fever_model_comparison/results",
     "execution": "checks_20261015_144908",
     "n_train": 0,
     "seed": 0,
